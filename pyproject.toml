@@ -1,0 +1,60 @@
+[project]
+name = "worldcal"
+version = "1.0.0"
+description = "World Calibration: how distinguishable world-model rollouts are from real ones, measured by trained critics"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.11.0",
+    "numpy==2.5.4",
+    "scipy==1.18.1",
+    "pandas==3.0.6",
+    "pyarrow==26.0.0",
+    "pillow==12.3.0",
+    "imageio-ffmpeg==0.6.0",
+    "tfrecord",
+    "transformers==5.14.1",
+    "torchvision==0.26.0",
+    "timm",
+    "einops",
+    "huggingface_hub",
+    "reactor-sdk>=1.15.0",
+    # what cosmos-framework (the inverse-dynamics model, installed by the README's second line) needs at run time
+    "diffusers==0.39.0",
+    "accelerate",
+    "av",
+    "boto3",
+    "cattrs",
+    "hydra-core",
+    "imageio",
+    "iopath",
+    "loguru",
+    "msgpack",
+    "multi-storage-client",
+    "nvidia-cudnn-frontend",
+    "nvidia-ml-py",
+    "obstore",
+    "omegaconf",
+    "pydantic",
+    "qwen-vl-utils",
+    "requests",
+    "termcolor",
+    "tyro",
+    "uv",
+    "wandb",
+    "websockets",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+worldcal = "worldcal.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["worldcal*"]

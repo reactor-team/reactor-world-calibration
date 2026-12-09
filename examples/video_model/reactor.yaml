@@ -1,0 +1,13 @@
+$schema: reactor/v2
+
+runtime:
+  import: app:VideoModel
+  webrtc:
+    # Frames travel raw. The 64 MiB default is too small for a V2V history (133 MB) and for large frame batches.
+    max_message_size: 256Mi
+
+# The image `reactor run` builds.
+build:
+  runtime_version: "3.11.10"
+  python_requirements: requirements.txt
+  # TODO: for a GPU model, set the CUDA version, e.g. cuda_version: "12.9.1".

@@ -1,0 +1,4 @@
+# What app.py imports. reactor-runtime is pinned in reactor.yaml (build.runtime_version), not here.
+# TODO: add your model's dependencies.
+numpy
+Pillow
